@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software or framework, please cite the accompanying journal paper."
+title: "topAC: Conserved Phase-Field Augmented Lagrangian Topology Optimization in MATLAB"
+abstract: "A filter-free, phase-field topology optimization solver in MATLAB using the Allen-Cahn operator with mass-weighted augmented Lagrangian constraints and MMA."
+authors:
+  - family-names: "Du"
+    given-names: "Run"
+    orcid: "https://orcid.org/0000-0002-6614-2752"
+  - family-names: "Xiao"
+    given-names: "Xuan"
+version: 1.0.0
+date-released: 2026-09-24
+license: AGPL-3.0-or-later
+repository-code: "https://github.com/smolab/topAC"
+keywords:
+  - "topology optimization"
+  - "phase field"
+  - "Allen-Cahn equation"
+  - "augmented Lagrangian"
+  - "method of moving asymptotes"
+  - "MATLAB"
+preferred-citation:
+  type: article
+  title: "Allen–Cahn Residual-Constrained Topology Optimization via an Augmented Lagrangian Method"
+  authors:
+    - family-names: "Du"
+      given-names: "Run"
+      orcid: "https://orcid.org/0000-0002-6614-2752"
+    - family-names: "Xiao"
+      given-names: "Xuan"
+    - family-names: "Cheng"
+      given-names: "Wenming"
+    - family-names: "Zhang"
+      given-names: "Zeqiang"
+  journal: "Engineering with Computers"
+  year: 2026
