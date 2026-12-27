@@ -248,7 +248,7 @@ while loop < max_iter
     current_vol = sum(phi_elem(:) .* (grad_V_elem(:) / element_area) * element_area);
     g = current_vol / active_area - volfrac;
     if use_ac_constraint
-        % Mass-weighted ALM gradient (Eq. 22): grad_phi = H^T (lambda_h + rho_h M^-1 h)
+        % Mass-weighted ALM gradient (Eq. 20, evaluated via Eq. 23): grad_phi = H^T (lambda_h + rho_h M^-1 h)
         h = compute_AC_residual_gradient_gauss_q4( ...
             phi_phys, zeros(size(phi_phys)), 0, epsilon, beta_dw, ac_gauss, 'standard');
         lambda_eff = lambda_h + rho_h * reshape(h(:) .* ac_gauss.Minv(:), size(lambda_h));
@@ -505,7 +505,7 @@ end
 function [alldofs, freedofs, fixeddofs, F] = setupBoundaryConditions(nely, nelx, beam_type)
 % 'MBB'        : half MBB beam -- left edge roller in x, bottom-right pin in y,
 %                point load at top-left (-y).
-% 'cantileverm': left edge fully clamped, point load at mid-right (-y).
+% 'cantilever' : left edge fully clamped, point load at mid-right (-y).
 total_dofs = 2 * (nely + 1) * (nelx + 1);
 F = sparse(total_dofs, 1);
 nodenrs = reshape(1:(1+nelx)*(1+nely), 1+nely, 1+nelx);
@@ -521,7 +521,7 @@ switch lower(beam_type)
         load_dof = 2*((nelx+1-1)*(nely+1) + round(nely/2) + 1); % mid-right node, y
         F(load_dof, 1) = 1;
     otherwise
-        error('Unsupported beam_type: %s (use ''MBB'' or ''cantileverm'').', beam_type);
+        error('Unsupported beam_type: %s (use ''MBB'' or ''cantilever'').', beam_type);
 end
 alldofs = 1:total_dofs;
 freedofs = setdiff(alldofs, fixeddofs);

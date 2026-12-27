@@ -20,18 +20,18 @@ volfrac = 0.30;
 penal = 3.0;
 length_scale = 120 / nelx;
 
-%% Case A: Intrinsic Self-Organizing Regime (rmin = 0.1)
-fprintf('--- Running Cantilever: Intrinsic Regime (rmin = 0.1) ---\n');
+%% Case A: Intrinsic AC Regime (rmin = 0.1, no external filter)
+fprintf('--- Running Cantilever: Intrinsic AC Regime (rmin = 0.1, no external filter) ---\n');
 [c_A, iter_A, hnorm_A] = topAC(nelx, nely, volfrac, penal, 0.1, length_scale, 'standard', 'cantilever');
-fprintf('Result Case A: Compliance = %.4f, Iterations = %d, ||h||_M = %.2e\n\n', c_A, iter_A, hnorm_A);
+fprintf('Result Case A: Compliance = %.4f, Iterations = %d, ||h||_norm = %.2e\n\n', c_A, iter_A, hnorm_A);
 
-%% Case B: Filtered Baseline Regime (rmin = 2.0)
-fprintf('--- Running Cantilever: Filtered Regime (rmin = 2.0) ---\n');
+%% Case B: Filter-Assisted Regime (rmin = 2.0, quadratic conical projection, q_f = 2)
+fprintf('--- Running Cantilever: Filter-Assisted Regime (rmin = 2.0) ---\n');
 [c_B, iter_B, hnorm_B] = topAC(nelx, nely, volfrac, penal, 2.0, length_scale, 'standard', 'cantilever');
-fprintf('Result Case B: Compliance = %.4f, Iterations = %d, ||h||_M = %.2e\n\n', c_B, iter_B, hnorm_B);
+fprintf('Result Case B: Compliance = %.4f, Iterations = %d, ||h||_norm = %.2e\n\n', c_B, iter_B, hnorm_B);
 
 fprintf('========================================================================\n');
 fprintf('Summary:\n');
-fprintf('  Intrinsic (rmin=0.1): C = %.4f (iter: %d) [Paper Table 9: 63.752, iter 297]\n', c_A, iter_A);
-fprintf('  Filtered  (rmin=2.0): C = %.4f (iter: %d) [Paper Table 9: 65.432, iter 294]\n', c_B, iter_B);
+fprintf('  Intrinsic AC    (rmin=0.1): C = %.4f (iter: %d) [Paper Table 9: 63.752, iter 297]\n', c_A, iter_A);
+fprintf('  Filter-assisted (rmin=2.0): C = %.4f (iter: %d) [Paper Table 9: 65.432, iter 294]\n', c_B, iter_B);
 fprintf('========================================================================\n');

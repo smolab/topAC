@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or framework, please cite the accompanying journal paper."
 title: "topAC: Conserved Phase-Field Augmented Lagrangian Topology Optimization in MATLAB"
-abstract: "A filter-free, phase-field topology optimization solver in MATLAB using the Allen-Cahn operator with mass-weighted augmented Lagrangian constraints and MMA."
+abstract: "A residual-constrained phase-field topology optimization solver in MATLAB using the conserved Allen-Cahn equation with mass-weighted augmented Lagrangian constraints and MMA (supporting both intrinsic filter-free and filter-assisted regimes)."
 authors:
   - family-names: "Du"
     given-names: "Run"

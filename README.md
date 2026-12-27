@@ -50,7 +50,7 @@ topAC/
 ### 1. Minimal Working Example (MBB Beam)
 Run directly from the repository folder in MATLAB:
 ```matlab
-% topAC(nelx, nely, volfrac, penal, rmin, length_scale, ac_mode, problem_type)
+% topAC(nelx, nely, volfrac, penal, rmin, length_scale, ac_mode, beam_type)
 [c, iters] = topAC(120, 80, 0.30, 3.0, 0.1, 1.0, 'standard', 'MBB');
 ```
 *Result: Final Compliance $\mathcal{J} = 80.747$, converged in 363 iterations.*
